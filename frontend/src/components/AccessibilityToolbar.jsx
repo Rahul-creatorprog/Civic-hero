@@ -1,8 +1,10 @@
 import React from 'react';
 import { Volume2, VolumeX, Eye, Type, Sparkles, HeartHandshake, PhoneCall, Languages } from 'lucide-react';
 import { useAccessibility } from '../context/AccessibilityContext';
+import { useApp } from '../context/AppContext';
 
 export default function AccessibilityToolbar() {
+  const { activePortal } = useApp();
   const {
     language,
     setLanguage,
@@ -69,39 +71,43 @@ export default function AccessibilityToolbar() {
             </button>
           </div>
 
-          <span className="text-slate-400 hidden md:inline text-xs font-semibold tracking-wide uppercase ml-1">
-            {t.quickModes}
-          </span>
+          {activePortal === 'citizen' && (
+            <>
+              <span className="text-slate-400 hidden md:inline text-xs font-semibold tracking-wide uppercase ml-1">
+                {t.quickModes}
+              </span>
 
-          {/* Elder Mode Toggle */}
-          <button
-            onClick={toggleElderMode}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all ${
-              elderMode
-                ? 'bg-amber-400 text-amber-950 shadow-md ring-2 ring-amber-300 font-bold scale-105'
-                : 'bg-slate-800 hover:bg-slate-700 text-slate-200'
-            }`}
-            title="Enable large buttons, plain text, and voice guidance for senior citizens"
-          >
-            <HeartHandshake className="w-3.5 h-3.5" />
-            <span>{t.seniorFriendly}</span>
-            {elderMode && <span className="bg-amber-600 text-white px-1.5 py-0.2 rounded-full text-[10px]">ON</span>}
-          </button>
+              {/* Elder Mode Toggle */}
+              <button
+                onClick={toggleElderMode}
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all ${
+                  elderMode
+                    ? 'bg-amber-400 text-amber-950 shadow-md ring-2 ring-amber-300 font-bold scale-105'
+                    : 'bg-slate-800 hover:bg-slate-700 text-slate-200'
+                }`}
+                title="Enable large buttons, plain text, and voice guidance for senior citizens"
+              >
+                <HeartHandshake className="w-3.5 h-3.5" />
+                <span>{t.seniorFriendly}</span>
+                {elderMode && <span className="bg-amber-600 text-white px-1.5 py-0.2 rounded-full text-[10px]">ON</span>}
+              </button>
 
-          {/* Kid Mode Toggle */}
-          <button
-            onClick={toggleKidMode}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all ${
-              kidMode
-                ? 'bg-pink-500 text-white shadow-md ring-2 ring-pink-300 font-bold scale-105'
-                : 'bg-slate-800 hover:bg-slate-700 text-slate-200'
-            }`}
-            title="Enable colorful illustrations and badges for young heroes"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
-            <span>{t.juniorHeroMode}</span>
-            {kidMode && <span className="bg-pink-700 text-white px-1.5 py-0.2 rounded-full text-[10px]">⭐ ON</span>}
-          </button>
+              {/* Kid Mode Toggle */}
+              <button
+                onClick={toggleKidMode}
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all ${
+                  kidMode
+                    ? 'bg-pink-500 text-white shadow-md ring-2 ring-pink-300 font-bold scale-105'
+                    : 'bg-slate-800 hover:bg-slate-700 text-slate-200'
+                }`}
+                title="Enable colorful illustrations and badges for young heroes"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
+                <span>{t.juniorHeroMode}</span>
+                {kidMode && <span className="bg-pink-700 text-white px-1.5 py-0.2 rounded-full text-[10px]">⭐ ON</span>}
+              </button>
+            </>
+          )}
         </div>
 
         {/* Right: Accessibility Controls */}

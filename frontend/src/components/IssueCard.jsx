@@ -142,6 +142,13 @@ export default function IssueCard({ issue }) {
               <span className="truncate">{t.assignedPrefix} {issue.department}</span>
             </div>
           )}
+
+          {issue.assignedWorker && issue.assignedWorker !== 'Unassigned' && (
+            <div className="mt-1.5 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1 text-xs text-emerald-800 font-semibold flex items-center gap-1.5">
+              <span>👷</span>
+              <span className="truncate">{t.workerAssignedBadge} {issue.assignedWorker}</span>
+            </div>
+          )}
         </div>
 
         {/* Card Footer Actions */}

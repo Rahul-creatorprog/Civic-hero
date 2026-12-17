@@ -185,6 +185,11 @@ export default function IssueDetailModal() {
               <p className="text-xs text-indigo-700 mt-0.5">
                 Officer: {selectedIssue.assignedOfficer || 'Assigning field supervisor'}
               </p>
+              {selectedIssue.assignedWorker && selectedIssue.assignedWorker !== 'Unassigned' && (
+                <p className="text-xs font-bold text-emerald-700 mt-1">
+                  👷 {t.workerAssignedBadge} {selectedIssue.assignedWorker}
+                </p>
+              )}
             </div>
 
             <div className="bg-amber-50/70 border border-amber-100 p-3.5 rounded-2xl">

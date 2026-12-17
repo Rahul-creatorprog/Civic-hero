@@ -115,22 +115,26 @@ export const translations = {
 
     // Authority Portal
     authTitle: 'Municipal Authority Action & Dispatch Portal',
-    authSubtitle: 'Dedicated page for Municipal Officers & Ward Engineers to review citizen reports (English & Tamil), dispatch repair crews, and upload verified completion proofs.',
+    authSubtitle: 'Dedicated page for Municipal Officers to view citizen-submitted issues (English & Tamil), assign field workers, update progress, and upload repair proof.',
+    authModeBadge: 'View Issues & Assign Workers',
     backToCitizen: 'Switch to Citizen Portal',
-    pendingTriage: 'Pending Review',
-    inProgressCount: 'Crews Dispatched',
+    pendingTriage: 'Needs Worker',
+    inProgressCount: 'Worker Dispatched',
     resolvedCount: 'Verified Resolved',
     highUrgencyCount: 'High Urgency',
-    incomingQueue: 'Citizen Reports Queue',
-    clickToInspect: 'Select a report to manage',
+    incomingQueue: 'Citizen Uploaded Issues',
+    clickToInspect: 'Select an issue to view & assign a worker',
     updateStatusLabel: 'Update Official Workflow Status',
-    assignDepartmentLabel: 'Assign Municipal Department',
-    officerNameLabel: 'Field Lead / Officer Name',
+    assignDepartmentLabel: 'Assign Department',
+    officerNameLabel: 'Supervising Officer',
+    assignWorkerLabel: 'Assign Field Worker / Crew',
+    workerAssignedBadge: 'Worker Assigned:',
+    unassignedWorker: 'No Worker Assigned Yet',
     targetDateLabel: 'Estimated Completion Date',
     officialNoteLabel: 'Official Action Log / Update Note (English or தமிழ்)',
     proofPhotoLabel: 'Attach Completion Proof Photo (Visible to Citizens)',
-    publishActionBtn: 'Publish Action & Update Status',
-    updatingBtn: 'Updating Status...'
+    publishActionBtn: 'Assign Worker & Publish Update',
+    updatingBtn: 'Saving Assignment...'
   },
 
   ta: {
@@ -247,21 +251,25 @@ export const translations = {
 
     // Authority Portal
     authTitle: 'நகராட்சி அதிகாரிகள் நடவடிக்கை தளம் (Authority Portal)',
-    authSubtitle: 'மக்கள் தமிழ் மற்றும் ஆங்கிலத்தில் அளித்த புகார்களை ஆய்வு செய்து, பணியாளர்களை அனுப்பி, சரிசெய்த ஆதாரப் படங்களைப் பதிவேற்றும் தனிப் பக்கம்.',
+    authSubtitle: 'மக்கள் பதிவேற்றிய புகார்களைப் பார்வையிட்டு, களப் பணியாளர்களை நியமித்து, சரிசெய்த ஆதாரப் படங்களைப் பதிவேற்றும் தனிப் பக்கம்.',
+    authModeBadge: 'புகார் பார்வை & பணியாளர் நியமனம்',
     backToCitizen: 'குடிமக்கள் தளத்திற்குச் செல்',
-    pendingTriage: 'புதிய / ஆய்வில்',
-    inProgressCount: 'பணி நடைபெறுகிறது',
+    pendingTriage: 'பணியாளர் தேவை',
+    inProgressCount: 'பணியாளர் அனுப்பப்பட்டது',
     resolvedCount: 'சரிசெய்யப்பட்டது',
     highUrgencyCount: 'மிக அவசரம்',
-    incomingQueue: 'மக்கள் புகார்கள் பட்டியல்',
-    clickToInspect: 'நடவடிக்கை எடுக்க ஒன்றைத் தேர்ந்தெடுக்கவும்',
+    incomingQueue: 'மக்கள் பதிவேற்றிய புகார்கள்',
+    clickToInspect: 'பார்வையிட & பணியாளரை நியமிக்க ஒன்றைத் தேர்ந்தெடு',
     updateStatusLabel: 'நடவடிக்கை நிலையை மாற்றுக',
     assignDepartmentLabel: 'துறையைத் தேர்ந்தெடுக்கவும்',
     officerNameLabel: 'பொறுப்பு அதிகாரி பெயர்',
+    assignWorkerLabel: 'களப் பணியாளரை நியமிக்கவும் (Assign Worker)',
+    workerAssignedBadge: 'பணியாளர்:',
+    unassignedWorker: 'பணியாளர் இன்னும் நியமிக்கப்படவில்லை',
     targetDateLabel: 'முடிக்கப்படும் தேதி',
     officialNoteLabel: 'அதிகாரப்பூர்வ நடவடிக்கை குறிப்பு (தமிழ் அல்லது English)',
     proofPhotoLabel: 'சரிசெய்த ஆதாரப் புகைப்படம் (மக்கள் பார்க்கலாம்)',
-    publishActionBtn: 'நடவடிக்கையைப் பதிவிடு & நிலையை மாற்று',
+    publishActionBtn: 'பணியாளரை நியமி & நிலையைப் பதிவிடு',
     updatingBtn: 'பதிவேற்றுகிறது...'
   }
 };

@@ -129,8 +129,8 @@ function MainContent() {
         </div>
       </footer>
 
-      {/* Modals */}
-      <ReportModal />
+      {/* Modals: Citizens only can upload/report issues */}
+      {activePortal === 'citizen' && <ReportModal />}
       <IssueDetailModal />
     </div>
   );

@@ -1,5 +1,50 @@
 [
   {
+    "id": "REP-2026-2203",
+    "title": "குடிநீர் குழாய் உடைப்பு - 2வது தெரு",
+    "description": "தண்ணீர் வீணாகிறது, உடனே சரிசெய்யவும்",
+    "language": "ta",
+    "category": "Water Supply & Leakage",
+    "categoryIcon": "💧",
+    "urgency": "Medium",
+    "status": "In Progress",
+    "statusColor": "amber",
+    "location": {
+      "address": "2வது தெரு, வார்டு 3",
+      "lat": 12.964470251712017,
+      "lng": 77.58821060977048
+    },
+    "reporter": {
+      "name": "குடிமகன்",
+      "badge": "Active Citizen",
+      "type": "citizen"
+    },
+    "photo": "https://images.unsplash.com/photo-1527066579998-dbbae57f45ce?auto=format&fit=crop&w=800&q=80",
+    "upvotes": 1,
+    "createdAt": "2026-12-17T02:11:05.509Z",
+    "updatedAt": "2026-12-17T02:11:39.365Z",
+    "department": "Water Supply & Sewerage Board",
+    "assignedOfficer": "Eng. Rajesh Kumar",
+    "assignedWorker": "Ramesh K. (Pipeline Repair Unit A)",
+    "estimatedCompletion": null,
+    "timeline": [
+      {
+        "status": "Reported",
+        "timestamp": "2026-12-17T02:11:05.509Z",
+        "actor": "குடிமகன் (Citizen)",
+        "note": "Issue reported successfully under \"Water Supply & Leakage\". Priority assessed as Medium."
+      },
+      {
+        "status": "In Progress",
+        "timestamp": "2026-12-17T02:11:39.365Z",
+        "actor": "Eng. Rajesh Kumar (Water Supply & Sewerage Board)",
+        "note": "Assigned worker Ramesh K. (Pipeline Repair Unit A) (Water Supply & Sewerage Board). Status: In Progress."
+      }
+    ],
+    "resolution": null,
+    "comments": []
+  },
+  {
     "id": "REP-2026-1006",
     "title": "தெருவிளக்கு எரியவில்லை - அண்ணா நகர் 3வது தெரு",
     "description": "கடந்த மூன்று நாட்களாக இரவு நேரத்தில் தெருவிளக்கு எரியவில்லை. முதியவர்கள் மற்றும் பள்ளி குழந்தைகள் நடப்பதற்கு மிகவும் சிரமமாக உள்ளது.",

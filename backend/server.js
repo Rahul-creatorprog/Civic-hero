@@ -159,6 +159,7 @@ app.post('/api/issues', (req, res) => {
     updatedAt: new Date().toISOString(),
     department: 'Pending Department Assignment',
     assignedOfficer: 'Unassigned',
+    assignedWorker: 'Unassigned',
     estimatedCompletion: null,
     timeline: [
       {
@@ -242,6 +243,7 @@ app.patch('/api/issues/:id/status', (req, res) => {
     status,
     department,
     assignedOfficer,
+    assignedWorker,
     estimatedCompletion,
     note,
     resolutionPhoto,
@@ -275,15 +277,20 @@ app.patch('/api/issues/:id/status', (req, res) => {
 
   if (department) current.department = department;
   if (assignedOfficer) current.assignedOfficer = assignedOfficer;
+  if (assignedWorker) current.assignedWorker = assignedWorker;
   if (estimatedCompletion) current.estimatedCompletion = estimatedCompletion;
   current.updatedAt = now;
 
   // Append to timeline
+  const baseNote = note && note.trim()
+    ? note.trim()
+    : (status === 'Resolved' ? 'Work completed and officially verified.' : `Status updated to ${status || current.status}.`);
+  const hasWorkerMentioned = assignedWorker && assignedWorker !== 'Unassigned' && !baseNote.toLowerCase().includes(assignedWorker.toLowerCase());
   const timelineEntry = {
     status: status || current.status,
     timestamp: now,
     actor: actorName,
-    note: note || (status === 'Resolved' ? 'Work completed and officially verified.' : `Status updated to ${status}.`)
+    note: hasWorkerMentioned ? `${baseNote} — Assigned Worker: ${assignedWorker}` : baseNote
   };
   current.timeline.push(timelineEntry);
 

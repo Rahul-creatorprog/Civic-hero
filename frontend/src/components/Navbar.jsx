@@ -1,5 +1,5 @@
 import React from 'react';
-import { PlusCircle, ShieldCheck, UserCheck, Star } from 'lucide-react';
+import { PlusCircle, ShieldCheck, UserCheck, Star, Wrench } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useAccessibility } from '../context/AccessibilityContext';
 
@@ -8,10 +8,9 @@ export default function Navbar() {
   const { kidMode, elderMode, t } = useAccessibility();
 
   const handleOpenReport = () => {
-    if (activePortal !== 'citizen') {
-      navigatePortal('citizen');
+    if (activePortal === 'citizen') {
+      setIsReportModalOpen(true);
     }
-    setIsReportModalOpen(true);
   };
 
   return (
@@ -48,7 +47,9 @@ export default function Navbar() {
               </span>
             </div>
             <p className="text-xs text-slate-500 hidden lg:block">
-              {elderMode
+              {activePortal === 'authority'
+                ? t.authModeBadge
+                : elderMode
                 ? t.elderTagline
                 : kidMode
                 ? t.kidTagline
@@ -92,38 +93,45 @@ export default function Navbar() {
           </button>
         </nav>
 
-        {/* Right Controls: Kid Stars + Report CTA */}
+        {/* Right Controls: Citizens upload issues; Authorities view & assign workers */}
         <div className="flex items-center gap-2 sm:gap-3">
-          {activePortal === 'citizen' && (
-            <div
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition ${
-                kidMode
-                  ? 'bg-yellow-100 text-yellow-900 border-2 border-yellow-400 shadow-sm'
-                  : 'bg-amber-50 text-amber-800 border border-amber-200 hidden xl:flex'
-              }`}
-              title="Earned stars for community reports!"
-            >
-              <Star className="w-4 h-4 text-yellow-500 fill-yellow-400" />
-              <span>{kidStars} {t.civicStars}</span>
+          {activePortal === 'citizen' ? (
+            <>
+              <div
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition ${
+                  kidMode
+                    ? 'bg-yellow-100 text-yellow-900 border-2 border-yellow-400 shadow-sm'
+                    : 'bg-amber-50 text-amber-800 border border-amber-200 hidden xl:flex'
+                }`}
+                title="Earned stars for community reports!"
+              >
+                <Star className="w-4 h-4 text-yellow-500 fill-yellow-400" />
+                <span>{kidStars} {t.civicStars}</span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleOpenReport}
+                className={`flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl font-bold shadow-lg transition transform hover:-translate-y-0.5 active:translate-y-0 ${
+                  kidMode
+                    ? 'bg-gradient-to-r from-pink-500 to-amber-500 text-white shadow-pink-200 text-sm'
+                    : elderMode
+                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white text-base ring-4 ring-emerald-100'
+                    : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-200 text-xs sm:text-sm'
+                }`}
+              >
+                <PlusCircle className={elderMode ? 'w-5 h-5' : 'w-4 h-4 sm:w-5 sm:h-5'} />
+                <span>
+                  {kidMode ? t.reportSpotKid : elderMode ? t.reportProblemElder : t.reportIssue}
+                </span>
+              </button>
+            </>
+          ) : (
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-900 border border-indigo-200 text-xs font-bold">
+              <Wrench className="w-4 h-4 text-indigo-600 shrink-0" />
+              <span>{t.authModeBadge}</span>
             </div>
           )}
-
-          <button
-            type="button"
-            onClick={handleOpenReport}
-            className={`flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl font-bold shadow-lg transition transform hover:-translate-y-0.5 active:translate-y-0 ${
-              kidMode
-                ? 'bg-gradient-to-r from-pink-500 to-amber-500 text-white shadow-pink-200 text-sm'
-                : elderMode
-                ? 'bg-emerald-600 hover:bg-emerald-700 text-white text-base ring-4 ring-emerald-100'
-                : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-200 text-xs sm:text-sm'
-            }`}
-          >
-            <PlusCircle className={elderMode ? 'w-5 h-5' : 'w-4 h-4 sm:w-5 sm:h-5'} />
-            <span>
-              {kidMode ? t.reportSpotKid : elderMode ? t.reportProblemElder : t.reportIssue}
-            </span>
-          </button>
         </div>
       </div>
     </header>
