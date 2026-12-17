@@ -1,9 +1,11 @@
 import React from 'react';
-import { AlertCircle, Clock, CheckCircle2, ThumbsUp, TrendingUp, Users } from 'lucide-react';
+import { AlertCircle, Clock, CheckCircle2, ThumbsUp } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useAccessibility } from '../context/AccessibilityContext';
 
 export default function StatsOverview() {
   const { stats, loading } = useApp();
+  const { t } = useAccessibility();
 
   if (loading && !stats) {
     return (
@@ -17,36 +19,36 @@ export default function StatsOverview() {
 
   const items = [
     {
-      label: 'Total Reports',
+      label: t.totalReports,
       count: stats?.total ?? 0,
-      sub: 'Logged by citizens',
+      sub: t.loggedByCitizens,
       icon: AlertCircle,
       color: 'text-sky-600',
       bg: 'bg-sky-50',
       border: 'border-sky-100'
     },
     {
-      label: 'Active Action',
+      label: t.activeAction,
       count: (stats?.inProgress ?? 0) + (stats?.underReview ?? 0),
-      sub: `${stats?.inProgress ?? 0} crews dispatched`,
+      sub: `${stats?.inProgress ?? 0} ${t.crewsDispatched}`,
       icon: Clock,
       color: 'text-amber-600',
       bg: 'bg-amber-50',
       border: 'border-amber-100'
     },
     {
-      label: 'Verified Fixed',
+      label: t.verifiedFixed,
       count: stats?.resolved ?? 0,
-      sub: `${stats?.resolutionRate ?? 0}% resolution rate`,
+      sub: `${stats?.resolutionRate ?? 0}% ${t.resolutionRate}`,
       icon: CheckCircle2,
       color: 'text-emerald-600',
       bg: 'bg-emerald-50',
       border: 'border-emerald-100'
     },
     {
-      label: 'Community Voices',
+      label: t.communityVoices,
       count: stats?.totalUpvotes ?? 0,
-      sub: 'Citizen upvotes & confirms',
+      sub: t.citizenUpvotes,
       icon: ThumbsUp,
       color: 'text-purple-600',
       bg: 'bg-purple-50',

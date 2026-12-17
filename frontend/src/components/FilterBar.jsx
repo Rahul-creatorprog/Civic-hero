@@ -1,6 +1,7 @@
 import React from 'react';
-import { LayoutGrid, Map, Filter, ArrowUpDown } from 'lucide-react';
+import { LayoutGrid, Map, ArrowUpDown } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useAccessibility } from '../context/AccessibilityContext';
 
 export default function FilterBar() {
   const {
@@ -16,6 +17,8 @@ export default function FilterBar() {
     setReporterFilter
   } = useApp();
 
+  const { t } = useAccessibility();
+
   const categories = [
     { name: 'All', icon: '🌐' },
     { name: 'Roads & Potholes', icon: '🚧' },
@@ -26,11 +29,11 @@ export default function FilterBar() {
   ];
 
   const statuses = [
-    { label: 'All Statuses', value: 'All' },
-    { label: 'Reported', value: 'Reported' },
-    { label: 'Under Review', value: 'Under Review' },
-    { label: 'In Progress', value: 'In Progress' },
-    { label: 'Resolved (Fixed)', value: 'Resolved' }
+    { label: t.allStatuses, value: 'All' },
+    { label: t.statuses['Reported'], value: 'Reported' },
+    { label: t.statuses['Under Review'], value: 'Under Review' },
+    { label: t.statuses['In Progress'], value: 'In Progress' },
+    { label: t.statuses['Resolved'], value: 'Resolved' }
   ];
 
   return (
@@ -50,7 +53,7 @@ export default function FilterBar() {
               }`}
             >
               <span className="text-base">{cat.icon}</span>
-              <span>{cat.name}</span>
+              <span>{t.categories[cat.name] || cat.name}</span>
             </button>
           );
         })}
@@ -58,10 +61,10 @@ export default function FilterBar() {
 
       {/* Second Line: Status, View Switcher & Sort */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-2.5 rounded-2xl border border-slate-200">
-        {/* Status Dropdown / Pills */}
+        {/* Status Pills */}
         <div className="flex items-center gap-1.5 flex-wrap">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide mr-1 hidden sm:inline">
-            Status:
+            {t.statusLabel}
           </span>
           {statuses.map((st) => {
             const isActive = statusFilter === st.value;
@@ -83,19 +86,17 @@ export default function FilterBar() {
 
         {/* View Mode & Sort */}
         <div className="flex items-center gap-2 ml-auto">
-          {/* Reporter Filter Pill */}
           <select
             value={reporterFilter}
             onChange={(e) => setReporterFilter(e.target.value)}
             className="text-xs bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 focus:outline-none"
           >
-            <option value="All">All Reporters</option>
-            <option value="elder">Senior Citizens 👵</option>
-            <option value="kid">Junior Heroes ⭐</option>
-            <option value="citizen">Active Citizens</option>
+            <option value="All">{t.allReporters}</option>
+            <option value="elder">{t.seniorCitizens}</option>
+            <option value="kid">{t.juniorHeroes}</option>
+            <option value="citizen">{t.activeCitizens}</option>
           </select>
 
-          {/* Sort Dropdown */}
           <div className="flex items-center gap-1 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5">
             <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
             <select
@@ -103,13 +104,12 @@ export default function FilterBar() {
               onChange={(e) => setSortOption(e.target.value)}
               className="bg-transparent text-xs font-medium text-slate-700 focus:outline-none"
             >
-              <option value="newest">Newest First</option>
-              <option value="most_upvoted">Most Upvoted (Urgent)</option>
-              <option value="oldest">Oldest First</option>
+              <option value="newest">{t.newestFirst}</option>
+              <option value="most_upvoted">{t.mostUpvoted}</option>
+              <option value="oldest">{t.oldestFirst}</option>
             </select>
           </div>
 
-          {/* View Mode Toggle: Cards vs Map */}
           <div className="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
             <button
               onClick={() => setViewMode('cards')}

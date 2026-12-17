@@ -17,10 +17,39 @@ export const AppProvider = ({ children }) => {
   const [sortOption, setSortOption] = useState('newest'); // 'newest' | 'most_upvoted' | 'oldest'
   const [viewMode, setViewMode] = useState('cards'); // 'cards' | 'map'
   
-  // Roles: 'citizen' or 'authority' (Municipal officer)
-  const [userRole, setUserRole] = useState(() => {
-    return localStorage.getItem('civic_user_role') || 'citizen';
-  });
+  // Two-page Portal Routing: 'citizen' (/) or 'authority' (/authority)
+  const getPortalFromPath = () => {
+    if (typeof window !== 'undefined' && window.location.pathname.toLowerCase().startsWith('/authority')) {
+      return 'authority';
+    }
+    return 'citizen';
+  };
+
+  const [activePortal, setActivePortal] = useState(getPortalFromPath);
+
+  const navigatePortal = useCallback((portal) => {
+    const nextPortal = portal === 'authority' ? 'authority' : 'citizen';
+    setActivePortal(nextPortal);
+    if (typeof window !== 'undefined') {
+      const targetPath = nextPortal === 'authority' ? '/authority' : '/';
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({ portal: nextPortal }, '', targetPath);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setActivePortal(getPortalFromPath());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Backward-compatible alias
+  const userRole = activePortal;
+  const setUserRole = navigatePortal;
 
   // Gamification for kids / community engagement
   const [kidStars, setKidStars] = useState(() => {
@@ -30,11 +59,6 @@ export const AppProvider = ({ children }) => {
   // Modals
   const [selectedIssue, setSelectedIssue] = useState(null);
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
-
-  // Sync role to localStorage
-  useEffect(() => {
-    localStorage.setItem('civic_user_role', userRole);
-  }, [userRole]);
 
   // Sync stars to localStorage
   useEffect(() => {
@@ -222,6 +246,8 @@ export const AppProvider = ({ children }) => {
         setSortOption,
         viewMode,
         setViewMode,
+        activePortal,
+        navigatePortal,
         userRole,
         setUserRole,
         kidStars,

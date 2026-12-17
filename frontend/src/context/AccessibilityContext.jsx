@@ -1,9 +1,18 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { speakText, stopSpeaking, isSpeechSynthesisSupported } from '../utils/speech';
+import { translations } from '../utils/translations';
 
 const AccessibilityContext = createContext();
 
 export const AccessibilityProvider = ({ children }) => {
+  const [language, setLanguage] = useState(() => {
+    return localStorage.getItem('civic_language') || 'en'; // 'en' | 'ta'
+  });
+
+  const [voiceLang, setVoiceLang] = useState(() => {
+    return localStorage.getItem('civic_voice_lang') || localStorage.getItem('civic_language') || 'ta'; // 'ta' | 'en'
+  });
+
   const [highContrast, setHighContrast] = useState(() => {
     return localStorage.getItem('civic_high_contrast') === 'true';
   });
@@ -21,6 +30,16 @@ export const AccessibilityProvider = ({ children }) => {
   });
 
   const [isSpeaking, setIsSpeaking] = useState(false);
+
+  // Sync language
+  useEffect(() => {
+    localStorage.setItem('civic_language', language);
+    document.documentElement.lang = language === 'ta' ? 'ta' : 'en';
+  }, [language]);
+
+  useEffect(() => {
+    localStorage.setItem('civic_voice_lang', voiceLang);
+  }, [voiceLang]);
 
   // Sync high contrast with DOM
   useEffect(() => {
@@ -53,10 +72,22 @@ export const AccessibilityProvider = ({ children }) => {
   useEffect(() => {
     localStorage.setItem('civic_elder_mode', elderMode);
     if (elderMode) {
-      // In elder mode, automatically set font size to at least large
       setFontSize(prev => (prev === 'normal' ? 'large' : prev));
     }
   }, [elderMode]);
+
+  const toggleLanguage = () => {
+    setLanguage(prev => {
+      const next = prev === 'en' ? 'ta' : 'en';
+      setVoiceLang(next);
+      return next;
+    });
+  };
+
+  const switchLanguage = (lang) => {
+    setLanguage(lang);
+    setVoiceLang(lang);
+  };
 
   const toggleHighContrast = () => setHighContrast(prev => !prev);
 
@@ -71,7 +102,7 @@ export const AccessibilityProvider = ({ children }) => {
   const toggleKidMode = () => {
     setKidMode(prev => {
       const next = !prev;
-      if (next) setElderMode(false); // mutually exclusive primary experience
+      if (next) setElderMode(false);
       return next;
     });
   };
@@ -87,10 +118,10 @@ export const AccessibilityProvider = ({ children }) => {
     });
   };
 
-  const readAloud = (text) => {
+  const readAloud = (text, preferredLang = 'auto') => {
     if (!text) return;
     setIsSpeaking(true);
-    speakText(text, () => setIsSpeaking(false));
+    speakText(text, preferredLang, () => setIsSpeaking(false));
   };
 
   const stopAudio = () => {
@@ -98,9 +129,17 @@ export const AccessibilityProvider = ({ children }) => {
     setIsSpeaking(false);
   };
 
+  const t = translations[language] || translations.en;
+
   return (
     <AccessibilityContext.Provider
       value={{
+        language,
+        setLanguage: switchLanguage,
+        toggleLanguage,
+        voiceLang,
+        setVoiceLang,
+        t,
         highContrast,
         toggleHighContrast,
         fontSize,

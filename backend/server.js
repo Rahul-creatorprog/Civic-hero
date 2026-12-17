@@ -110,7 +110,8 @@ app.post('/api/issues', (req, res) => {
     urgency = 'Medium',
     location,
     reporter,
-    photo
+    photo,
+    language = 'en'
   } = req.body;
 
   if (!title || !category) {
@@ -136,6 +137,7 @@ app.post('/api/issues', (req, res) => {
     id: newId,
     title: title.trim(),
     description: (description || 'No detailed description provided.').trim(),
+    language: language || 'en',
     category: category,
     categoryIcon: categoryIcon || defaultIcons[category] || '📍',
     urgency: urgency || 'Medium',

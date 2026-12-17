@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { X, MapPin, ThumbsUp, Volume2, ShieldCheck, CheckCircle2, Clock, AlertTriangle, Send, Calendar, User, Sparkles } from 'lucide-react';
+import { X, MapPin, ThumbsUp, Volume2, ShieldCheck, CheckCircle2, Clock, Send, Calendar, User, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useAccessibility } from '../context/AccessibilityContext';
+import { containsTamil } from '../utils/speech';
 
 export default function IssueDetailModal() {
   const { selectedIssue, setSelectedIssue, upvoteIssue, addComment } = useApp();
-  const { readAloud, elderMode, kidMode } = useAccessibility();
+  const { readAloud, elderMode, t } = useAccessibility();
 
   const [commentText, setCommentText] = useState('');
   const [commentAuthor, setCommentAuthor] = useState('');
@@ -16,16 +17,25 @@ export default function IssueDetailModal() {
   const handleClose = () => setSelectedIssue(null);
 
   const handleListenAll = () => {
-    let narration = `Tracking Code ${selectedIssue.id}. Problem: ${selectedIssue.title}. Status is currently ${selectedIssue.status}. `;
-    if (selectedIssue.department) {
-      narration += `Handled by ${selectedIssue.department}. `;
-    }
-    if (selectedIssue.resolution) {
-      narration += `Resolution note: ${selectedIssue.resolution.notes}. Work completed successfully!`;
+    const isTamilIssue = selectedIssue.language === 'ta' || containsTamil(selectedIssue.title + ' ' + selectedIssue.description);
+    if (isTamilIssue) {
+      let narration = `புகார் எண் ${selectedIssue.id}. பிரச்சனை: ${selectedIssue.title}. ${selectedIssue.description}. தற்போதைய நிலை: ${t.statuses[selectedIssue.status] || selectedIssue.status}. `;
+      if (selectedIssue.resolution) {
+        narration += `சரிசெய்யப்பட்ட குறிப்பு: ${selectedIssue.resolution.notes}.`;
+      }
+      readAloud(narration, 'ta');
     } else {
-      narration += `Estimated resolution by municipal crew: ${selectedIssue.estimatedCompletion || 'In review'}.`;
+      let narration = `Tracking Code ${selectedIssue.id}. Problem: ${selectedIssue.title}. Status is currently ${selectedIssue.status}. `;
+      if (selectedIssue.department) {
+        narration += `Handled by ${selectedIssue.department}. `;
+      }
+      if (selectedIssue.resolution) {
+        narration += `Resolution note: ${selectedIssue.resolution.notes}. Work completed successfully!`;
+      } else {
+        narration += `Estimated resolution by municipal crew: ${selectedIssue.estimatedCompletion || 'In review'}.`;
+      }
+      readAloud(narration, 'en');
     }
-    readAloud(narration);
   };
 
   const handleCommentSubmit = async (e) => {
@@ -45,7 +55,7 @@ export default function IssueDetailModal() {
   const isResolved = selectedIssue.status === 'Resolved';
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-fadeIn">
+    <div role="dialog" aria-modal="true" aria-label="Issue Details and Action Timeline" className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-fadeIn">
       <div className="bg-white rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden border border-slate-200 flex flex-col max-h-[92vh]">
         {/* Modal Header */}
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
@@ -55,7 +65,7 @@ export default function IssueDetailModal() {
             </span>
             <span className="text-xs font-bold text-slate-600 flex items-center gap-1">
               <span>{selectedIssue.categoryIcon || '📍'}</span>
-              <span>{selectedIssue.category}</span>
+              <span>{t.categories[selectedIssue.category] || selectedIssue.category}</span>
             </span>
           </div>
 
@@ -66,7 +76,7 @@ export default function IssueDetailModal() {
               title="Listen to full issue report and timeline"
             >
               <Volume2 className="w-3.5 h-3.5 text-emerald-700" />
-              <span>Listen</span>
+              <span>{t.listenCard}</span>
             </button>
             <button
               onClick={handleClose}
@@ -79,7 +89,6 @@ export default function IssueDetailModal() {
 
         {/* Scrollable Content */}
         <div className="p-6 overflow-y-auto space-y-6">
-          {/* Title and Urgent Pill */}
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
@@ -93,7 +102,7 @@ export default function IssueDetailModal() {
               </span>
 
               <span className="text-xs text-slate-400">
-                Reported on {new Date(selectedIssue.createdAt).toLocaleDateString()}
+                {new Date(selectedIssue.createdAt).toLocaleDateString()}
               </span>
             </div>
 
@@ -102,7 +111,7 @@ export default function IssueDetailModal() {
             </h2>
           </div>
 
-          {/* Photo Section: If Resolved, show Before & After comparison! */}
+          {/* Photo Section */}
           {isResolved && selectedIssue.resolution?.proofPhoto ? (
             <div className="space-y-2">
               <div className="flex items-center gap-2">
@@ -152,7 +161,7 @@ export default function IssueDetailModal() {
           {/* Description */}
           <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200">
             <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
-              Problem Description
+              {t.problemDescription}
             </h4>
             <p className={`text-slate-800 leading-relaxed ${elderMode ? 'text-base sm:text-lg' : 'text-sm'}`}>
               {selectedIssue.description}
@@ -168,7 +177,7 @@ export default function IssueDetailModal() {
             <div className="bg-indigo-50/70 border border-indigo-100 p-3.5 rounded-2xl">
               <span className="text-[11px] font-bold text-indigo-700 uppercase tracking-wider flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                Department In-Charge
+                {t.departmentInCharge}
               </span>
               <p className="text-sm font-bold text-indigo-950 mt-1">
                 {selectedIssue.department || 'Under Review by Dispatch'}
@@ -181,7 +190,7 @@ export default function IssueDetailModal() {
             <div className="bg-amber-50/70 border border-amber-100 p-3.5 rounded-2xl">
               <span className="text-[11px] font-bold text-amber-800 uppercase tracking-wider flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" />
-                Target Resolution Timeline
+                {t.targetTimeline}
               </span>
               <p className="text-sm font-bold text-amber-950 mt-1">
                 {selectedIssue.estimatedCompletion
@@ -189,7 +198,7 @@ export default function IssueDetailModal() {
                   : 'Resolution SLA: 48-72 hours'}
               </p>
               <p className="text-xs text-amber-800 mt-0.5">
-                Status: {selectedIssue.status}
+                Status: {t.statuses[selectedIssue.status] || selectedIssue.status}
               </p>
             </div>
           </div>
@@ -198,7 +207,7 @@ export default function IssueDetailModal() {
           <div>
             <h4 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2">
               <Clock className="w-4 h-4 text-sky-600" />
-              <span>Official Action Timeline & Milestones</span>
+              <span>{t.actionTimeline}</span>
             </h4>
 
             <div className="space-y-4 relative before:absolute before:inset-0 before:left-3.5 before:w-0.5 before:bg-slate-200">
@@ -216,7 +225,7 @@ export default function IssueDetailModal() {
                   <div className="bg-white border border-slate-200 p-3 rounded-xl flex-1 shadow-xs">
                     <div className="flex flex-wrap items-center justify-between gap-1">
                       <span className="font-bold text-xs sm:text-sm text-slate-900">
-                        {step.status}
+                        {t.statuses[step.status] || step.status}
                       </span>
                       <span className="text-[11px] text-slate-400">
                         {new Date(step.timestamp).toLocaleString()}
@@ -234,13 +243,12 @@ export default function IssueDetailModal() {
             </div>
           </div>
 
-          {/* Community Discussion / Comments */}
+          {/* Community Discussion */}
           <div className="border-t border-slate-200 pt-5">
             <h4 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-3">
-              Community Discussion ({selectedIssue.comments?.length || 0})
+              {t.communityDiscussion} ({selectedIssue.comments?.length || 0})
             </h4>
 
-            {/* Comments List */}
             <div className="space-y-2.5 mb-4">
               {selectedIssue.comments && selectedIssue.comments.length > 0 ? (
                 selectedIssue.comments.map((c) => (
@@ -263,21 +271,20 @@ export default function IssueDetailModal() {
               )}
             </div>
 
-            {/* Add Comment Box */}
             <form onSubmit={handleCommentSubmit} className="space-y-2">
               <div className="flex gap-2">
                 <input
                   type="text"
                   value={commentAuthor}
                   onChange={(e) => setCommentAuthor(e.target.value)}
-                  placeholder="Your Name (e.g. Neighbor, Resident)"
+                  placeholder="Your Name"
                   className="w-1/3 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
                 />
                 <input
                   type="text"
                   value={commentText}
                   onChange={(e) => setCommentText(e.target.value)}
-                  placeholder="Add a comment or observation..."
+                  placeholder="Add comment in Tamil or English..."
                   className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
                 />
                 <button
@@ -286,7 +293,7 @@ export default function IssueDetailModal() {
                   className="px-4 py-2 bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold transition flex items-center gap-1 shrink-0"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  <span>Send</span>
+                  <span>{t.send}</span>
                 </button>
               </div>
             </form>
@@ -300,14 +307,14 @@ export default function IssueDetailModal() {
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs sm:text-sm transition border border-sky-200"
           >
             <ThumbsUp className="w-4 h-4 text-sky-600" />
-            <span>I'm Affected Too ({selectedIssue.upvotes || 0})</span>
+            <span>{t.affectedToo} ({selectedIssue.upvotes || 0})</span>
           </button>
 
           <button
             onClick={handleClose}
             className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm rounded-xl transition"
           >
-            Close
+            {t.close}
           </button>
         </div>
       </div>
